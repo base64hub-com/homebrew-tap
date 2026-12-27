@@ -1,8 +1,8 @@
 # Release checklist
 
 Steps to publish a release of `b64` everywhere. `X.Y.Z` is the new version (the first one is `1.0.0`).
-The CLI repo is `base64hub-com/base64hub-cli` (local `b64-cli`), this repo is `base64hub-com/homebrew-tap` (local
-`b64-bin`).
+The CLI repo is `base64hub-com/base64hub-cli`, this repo is `base64hub-com/homebrew-tap`; the steps below expect
+the two checked out side by side under those names.
 
 ## One-time setup
 
@@ -22,7 +22,7 @@ nothing. The commit identities must show only base64hub:
 git log --format='%an <%ae>%n%cn <%ce>' | sort -u
 ```
 
-## 1. Build and release the CLI (`b64-cli`)
+## 1. Build and release the CLI (`base64hub-cli`)
 
 - [ ] Update the version mentions if any changed (README examples), commit.
 - [ ] `go vet ./... && go test ./...`
@@ -37,9 +37,9 @@ git log --format='%an <%ae>%n%cn <%ce>' | sort -u
 - [ ] `go install github.com/base64hub-com/base64hub-cli/cmd/b64@vX.Y.Z` in a clean environment prints `b64 X.Y.Z` with
       `b64 --version` (the Go proxy picks up the tag by itself).
 
-## 2. Update the tap (`b64-bin`)
+## 2. Update the tap (`homebrew-tap`)
 
-- [ ] `./gen.sh X.Y.Z ../b64-cli/dist/SHA256SUMS`
+- [ ] `./gen.sh X.Y.Z ../base64hub-cli/dist/SHA256SUMS`
 - [ ] Review `git diff`: new version, URLs and hashes in all four places. `gen.sh` replaces the
       previous winget version directory.
 - [ ] Commit (`b64 X.Y.Z`) and push. Homebrew and Scoop users get the update from here.
